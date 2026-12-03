@@ -47,7 +47,11 @@
       "Bash(choco:*)",
       "Bash(scoop:*)",
       "Bash(git -C \"C:\\\\git\\\\technological_foods\" log --oneline -5)",
-      "Bash(git -C \"C:\\\\git\\\\technological_foods\" status --short)"
+      "Bash(git -C \"C:\\\\git\\\\technological_foods\" status --short)",
+      "Bash(python3:*)",
+      "Bash(C:\\\\Python314\\\\python.exe:*)",
+      "Bash(/c/Python314/python.exe:*)",
+      "Bash(node --version:*)"
     ]
   }
 }

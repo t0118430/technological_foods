@@ -1,376 +1,464 @@
 ================================================================================
   TECHNOLOGICAL FOODS - Conversation History Report
-  Generated: 2026-02-12 via conversation_explorer.py
+  Generated: 2026-02-13 via session_report.py + codebase analysis
   Project: C:\git\technological_foods
 ================================================================================
 
 OVERVIEW
 --------
-  Total Sessions:     37 (project-specific)
-  Date Range:         2026-02-08 to 2026-02-12 (5 days)
-  Total Messages:     290+
-  Total Active Time:  ~55+ hours of session duration
+  Total Sessions:     68 (project-specific, last 30 days)
+  Date Range:         2026-01-14 to 2026-02-13
+  Git Branches Used:  12 (master, ai-improvements, ai-improvements-2,
+                      devops/fixes, docker-compose-changes, feature/dashboard,
+                      feature/notifications, feature/postgres-redis-data-
+                      architecture, fix/pipeline/notificatidashboard,
+                      fix/swagger-remote, site-visits, HEAD)
+  Codebase Size:      60 Python modules, 65 API endpoints, 482 passing tests
+  Docker Services:    4 (InfluxDB, PostgreSQL, Grafana, Node-RED)
 
 ================================================================================
-SESSION TIMELINE & ACTIVITY
+PROJECT IDENTITY
 ================================================================================
 
-  DAY 1 — Feb 8 (Saturday)
-  -------------------------
-  Sessions: 2 | Messages: 24 | Active Time: ~5h 55m
+  Technological Foods — IoT hydroponics monitoring SaaS platform.
 
-  [a4deb874] 20:22 - 00:00 (3h 37m, 17 msgs)
-    - First real notification test from Arduino sensor data
-    - Snapshot endpoint development (sensor dashboard view)
-    - Preventive alert system design (threshold proximity warnings)
-    - Anti-spam notification escalation logic
-    - Crop config files: rosso_premium & curly lettuce with growth stages
-    - Database model discussion for relational sensor storage
-    - Business-tier notification channels concept
-    - GitHub Actions pipeline discussion, deploy to Raspberry Pi
+  Phase:          Phase 1 (Prototype & Testing)
+  Hardware:       Arduino UNO R4 WiFi + ESP32 WROOM sensors
+  Backend:        Python http.server (port 3001) on Raspberry Pi
+  Data Layer:     InfluxDB (real-time) + PostgreSQL (business/lifecycle)
+  Frontend:       Grafana dashboards (15 total) + HTML site-visits UI
+  Notifications:  ntfy (primary), WhatsApp/SMS/Email (planned)
+  Business Model: Tiered SaaS — Bronze/Silver/Gold/Platinum
+  Privacy:        Self-hosted infrastructure, no cloud dependencies
 
-  [55ed202a] 22:25 - 00:43 (2h 18m, 7 msgs)
-    - DevOps planning: GitHub Actions CI/CD
-    - Service recovery & local data storage on Raspberry Pi
-    - Business intelligence dashboard creation
-    - Dual sensor redundancy system
-    - Hot-culture crop recommendations by local weather
-    - Social impact vision: hydroponics for remote communities (Algarve)
-    - NFT food-grade PVC pipe scaling plans
+================================================================================
+WHAT EXISTS — COMPLETE SYSTEM INVENTORY
+================================================================================
 
-  DAY 2 — Feb 9 (Sunday)
-  -----------------------
-  Sessions: 6 | Messages: 49 | Active Time: ~14h 40m
+  1. BACKEND API (60 modules, 65 endpoints)
+  ─────────────────────────────────────────
+  Core:
+    server.py ................ HTTP server, routing, CORS, data ingestion
+    sensor_analytics.py ...... VPD, DLI, anomaly detection, moving averages
+    crop_intelligence.py ..... Yield prediction, health scoring, correlations
+    weather_service.py ....... Open-Meteo integration, indoor/outdoor advisory
+    market_data_service.py ... Market prices, seasonal demand
+    data_export.py ........... CSV export, crop reports, weekly/monthly summaries
+    temperature_server.py .... Legacy temperature service
 
-  [4f229f5a] 00:26 - 02:34 (2h 7m, 8 msgs)
-    - Conversation history access tooling request
-    - Branch comparison: feature/notification vs origin/master
-    - Dev branch creation from master
-    - GitHub issue summary creation
+  Database Layer:
+    db/database.py ........... SQLite abstraction (default)
+    db/pg_database.py ........ PostgreSQL with psycopg2 pooling (switchable)
+    Switch via: DB_BACKEND=postgres environment variable
 
-  [74d8f954] 00:58 - 01:04 (5m, 2 msgs)
-    - SonarQube implementation decision
-    - Local SonarQube on Raspberry Pi, cold storage after 180 days
+  Rules & Automation:
+    rules/rule_engine.py ..... JSON-based rule CRUD, runtime evaluation
+    sensors/ac_controller.py . Haier hOn AC API integration
+    sensors/drift_detector.py  Multi-sensor redundancy & anomaly detection
 
-  [47c3b3d5] 01:23 - 05:28 (4h 4m, 12 msgs)
-    - Code review: feature/dashboard -> origin/dev
-    - Raspberry Pi Wi-Fi configuration
-    - Notion integration for task management
-    - Vision: Technological Foods for Remote Communities
-    - Sustainability framework: organic farming, water recycling
+  Notifications (4-level escalation):
+    notifications/notification_service.py .... Core engine, cooldown per rule
+    notifications/alert_escalation.py ........ preventive -> warning -> critical -> urgent
+    notifications/multi_channel_notifier.py .. Console, ntfy, WhatsApp, SMS, Email
+    notifications/tier_notification_router.py  Subscription tier routing
 
-  [01b15732] 01:28 - 05:48 (4h 20m, 8 msgs)
-    - Scalability & SOLID principles code review
-    - User stories and task generation
-    - P0 blocking: Code Quality & Test Coverage GitHub issue
-    - Integration tests with real data
+  Crop Lifecycle:
+    crops/config_loader.py ......... DRY variety configurations (base + overrides)
+    crops/growth_stage_manager.py .. 8-stage progression with variety-specific rules
 
-  [8b6094ed] 01:46 - 05:19 (3h 33m, 16 msgs)
-    - GitHub Actions deprecated artifact v3 fix
-    - Code review for scalability
-    - Kubernetes discussion for management
-    - Notion adapter for task creation
+  Business Module (SaaS):
+    business/business_dashboard.py ... Revenue, client health, KPIs
+    business/business_digest.py ...... Weekly/monthly digest with tone support
+    business/business_model.py ....... 4 tiers: bronze, silver, gold, platinum
+    business/client_manager.py ....... B2B client lifecycle
+    business/site_visits_manager.py .. Field visit tracking with HTML UI
+    business/lead_generation_legal.py  Lead & grant tracking
 
-  [70429333] 02:12 - 03:01 (48m, 2 msgs)
-    - Pipeline monitoring dashboard requirement
+  ETL & Data Pipeline:
+    etl/influx_pg_etl.py ..... Hourly/daily aggregation InfluxDB -> PostgreSQL
+    etl/data_retention.py .... Archive policies, storage management
 
-  DAY 3 — Feb 10 (Monday) — HEAVIEST DAY
-  ----------------------------------------
-  Sessions: 14 | Messages: 120+ | Active Time: ~25h+
+  Data Harvester (6 external sources):
+    harvester/data_harvester.py ...... Scheduler framework
+    harvester/weather_source.py ...... Open-Meteo
+    harvester/electricity_source.py .. OMIE electricity prices
+    harvester/solar_source.py ........ PVGIS solar data
+    harvester/market_price_source.py . Produce market prices
+    harvester/tourism_source.py ...... Tourism index data
 
-  [df1335a8] 10:59 - 20:35 (9h 36m, 28 msgs) *** LONGEST SESSION ***
-    - Git commit workflow
-    - Notion integration setup (API token, page ID)
-    - Jira-to-GitHub migration script discovery
-    - Arduino sensor field mapping to backend
-    - Docker Compose troubleshooting
-    - Snapshot notification on Swagger
-    - PostgreSQL on Raspberry Pi need identified
-    - Data strategy: crop lifecycle from nursery to fruit
-    - Business intelligence data architecture
+  2. HARDWARE / FIRMWARE
+  ─────────────────────
+  Arduino UNO R4 WiFi (primary production device):
+    arduino/temp_hum_light_sending_api/arduino_http_client.ino
+    - DHT20 sensor (I2C, real) — temperature + humidity
+    - Simulated: pH, EC, water_level, light_level (random drift)
+    - Posts JSON to POST /api/data every 5 seconds
+    - Polls GET /api/commands for LED/pump instructions
+    - Config: arduino/temp_hum_light_sending_api/config.h
 
-  [5ba684d9] 11:49 - 16:10 (4h 20m, 7 msgs)
-    - Sensor reading DB storage analysis
-    - Arduino code update for all sensor fields
-    - Docker Compose Node-RED image issue
-    - Snapshot endpoint Swagger exposure
-    - Production filtering by crop selection
+  Dual-Sensor System (redundancy):
+    arduino/dual_sensor_system/dual_sensor_system.ino
+    - 2x DHT20 (I2C 0x38, 0x39)
+    - Drift detection with severity thresholds
+    - LED status indication
 
-  [ea1d9e1b] 14:49 - 16:12 (1h 22m, 23 msgs)
-    - Raspberry Pi SSH access (lost password -> reinstall)
-    - Ubuntu Server fresh install on SD card
-    - Ethernet + Wi-Fi network configuration
-    - Static IP 192.168.1.100 setup
-    - SSH key generation for GitHub
-    - DevOps folder structure creation
+  Production Firmware (Raspberry Pi deployment):
+    arduino/temp_hum_light_sending_api_prod/
+    - Robust WiFi reconnection
+    - OTA update support
 
-  [a531a57d] 15:48 - 15:52 (3m, 3 msgs)
-    - Raspberry Pi API configuration kickoff
+  ESP32 WROOM (second device, in development):
+    Located at C:\Users\anton\Desktop\esp32_temp_hum\
+    - DHT22 sensor (GPIO33)
+    - Water level sensor (GPIO26, digital)
+    - LED status (GPIO25, 330 ohm resistor)
+    - DS18B20 x2 burned (bare wires shorted)
+    - TDS/EC sensor (GPIO34, not yet wired)
+    - LDR light sensor (GPIO35, parts incoming)
+    - pH sensor (not yet purchased)
 
-  [55d3fb4c] 16:31 - 20:04 (3h 32m, 3 msgs)
-    - Codebase & documentation analysis
-    - Future improvements plan: API gateway, Kubernetes
-    - Config server pattern discussion
+  Professional Greenhouse Station (designed, not built):
+    arduino/greenhouse_station/greenhouse_station_pro.ino
+    - ESP32 breakout board (38-pin, mounting holes)
+    - 5x DS18B20 temperature (1-Wire bus)
+    - TDS with MOSFET pulsed power control
+    - 2x light sensors
+    - Status LED
 
-  [f4436bd7] 16:38 (1 msg)
-    - Raspberry Pi setup tutorial reference
+  3. DATABASE SCHEMAS
+  ───────────────────
+  PostgreSQL — 7 schemas, ~35 tables (backend/sql/init.sql):
+    core ...... organizations, facilities, users, zones, system_config
+    iot ....... devices, sensors, sensor_types, calibrations, commands
+    crop ...... varieties, batches, growth_stages, harvests, conditions_log
+    business .. clients, subscriptions, payments, invoices, leads
+    alert ..... rules, alert_logs, escalation_history, notification_log
+    bi ........ daily_metrics, weekly_summary, monthly_summary (partitioned)
+    audit ..... event_log, data_retention_policy
 
-  [52ce395d] 16:41 - 18:34 (1h 53m, 18 msgs)
-    - Tutorial improvements: copyable commands, vim instructions
-    - Network config: static IP, netplan apply
-    - InfluxDB write permission fix (403 forbidden)
-    - Arduino sensor kit name: ArduinoUNOR4Wifi
-    - Backend config guide for manual Pi setup
+  InfluxDB 2.7 — 4 buckets:
+    hydroponics .. Sensor readings (tags: sensor_id, source)
+    weather ...... External weather data
+    energy ....... Electricity prices
+    solar ........ Solar radiation
 
-  [7699875e] 17:33 - 19:58 (2h 24m, 18 msgs)
-    - Git clone on Pi (SSH key setup)
-    - .env configuration from project reference
-    - Arduino Wi-Fi R4 authentication issues
-    - InfluxDB bucket/token verification
-    - API service status check on Pi
-    - Swagger on Raspberry Pi
-    - Notification testing
-    - Professional crop data collection architecture
+  4. DOCKER INFRASTRUCTURE
+  ────────────────────────
+  docker-compose.yml (4 services):
+    influxdb ... influxdb:2.7        port 8086
+    postgres ... postgres:15-alpine  port 5432
+    grafana .... grafana:10.2.0      port 3000
+    nodered .... nodered/node-red:3.1 port 1880
 
-  [ff8f6846] 18:14 - 20:10 (1h 56m, 5 msgs)
-    - Arduino LED status indicator (blink on error, solid on OK)
-    - Seeed D2 port LED from Arduino sensor kit
-    - Deploy pipeline planning: different hardware = different deploys
+  API server runs outside Docker on port 3001 (Python http.server)
+  Raspberry Pi variant: docker-compose.pi.yml
 
-  [eead3ed0] 19:31 (1 msg) - Quick vim undo question
+  5. CI/CD (GitHub Actions)
+  ─────────────────────────
+  pr-checks.yml:
+    detect-changes -> lint-and-validate -> unit-tests -> integration-tests
+    -> docker-build -> security-scan -> arduino-build -> check-summary
 
-  [fdfdad2e] 19:49 - 19:50 (1m, 3 msgs)
-    - Security/safekeeping review
-    - Preventive measures & tutorial creation
+  deploy.yml:
+    Backend: SSH + rsync to Raspberry Pi, docker-compose up, health check
+    Arduino: OTA build + deploy, GitHub release with firmware
+    Notifications: ntfy push on success/failure
 
-  [f3879b3f] 20:13 (1 msg)
-    - Branch description: fix/pipeline/notification-dashboard
+  build.yml: SonarQube analysis trigger
 
-  [c6ec65d2] 20:32 - 01:00 (4h 28m, 5 msgs)
-    - CI/CD documentation & improvement strategy
-    - SSH key for GitHub Actions
-    - Chat summary & actions
+  6. CROP VARIETIES (6 configured)
+  ─────────────────────────────────
+  Base config:  backend/config/base_hydroponics.json
+  Overrides:
+    variety_rosso_premium.json .... Red/purple lettuce (premium)
+    variety_curly_green.json ...... Green lettuce (standard)
+    variety_arugula_rocket.json ... Arugula (fast-growing)
+    variety_basil_genovese.json ... Basil herb
+    variety_mint_spearmint.json ... Mint herb
+    variety_tomato_cherry.json .... Cherry tomato (fruiting)
 
-  [8ef1076a] 23:51 - 00:00 (8m, 2 msgs)
-    - seed_site_visits.py script creation
-    - PostgreSQL integration testing with real data
+  Growth stages:
+    germination -> seedling -> transplant -> vegetative ->
+    flowering* -> fruiting* -> maturity -> harvest_ready
+    (*flowering/fruiting only for tomato/fruit varieties)
 
-  DAY 4 — Feb 11 (Tuesday)
-  -------------------------
-  Sessions: 12 | Messages: 88+ | Active Time: ~20h+
+  7. GRAFANA DASHBOARDS (15 total)
+  ─────────────────────────────────
+  Production (7):  Sensor overview, VPD, DLI, crop lifecycle,
+                   anomaly detection, calibration, alerts
+  Business (4):    Revenue, client health, site visits, digest
+  DevOps (4):      System health, API latency, ETL status, uptime
 
-  [77c00701] 00:06 - 00:49 (42m, 3 msgs)
-    - PR creation with session summary
-    - Sensor data processing pipeline discussion
-    - InfluxDB read -> backend transform architecture
+  8. TEST SUITE
+  ─────────────
+  19 test modules, 482 passing, 4 pre-existing failures, 5 xfail
 
-  [2198cd5c] 00:28 - 01:33 (1h 4m, 4 msgs)
-    - Test folder reorganization
-    - site_visits_guide review
-    - PostgreSQL integration verification
+  Passing:
+    test_integration.py ............... Full API flow
+    test_rule_engine.py ............... Rule CRUD, evaluation
+    test_sensor_analytics.py .......... VPD, DLI, trends
+    test_alert_escalation.py .......... 4-level escalation
+    test_notification_service.py ...... Multi-channel notifications
+    test_business_dashboard.py ........ Revenue, KPIs
+    test_business_digest.py ........... Weekly/monthly reports
+    test_client_manager.py ............ B2B client lifecycle
+    test_crop_intelligence.py ......... Yield prediction
+    test_data_export.py ............... CSV export, reports
+    test_data_harvester.py ............ External data sources
+    test_drift_detection.py ........... Anomaly detection
+    test_integration_notifications.py . Notification integration
+    test_market_data_service.py ....... Market price service
+    test_weather_service.py ........... Weather integration
+    test_config_loader.py ............. Variety config loading
+    test_preventive_alerts.py ......... Preventive alert thresholds
+    test_business_model.py ............ Subscription tiers
 
-  [7be6ee3d] 01:04 - 01:13 (8m, 2 msgs)
-    - API folder restructuring (organize by concern)
+  Multi-sensor (test_multi_sensor_integration.py):
+    25 passing + 5 xfail documenting query-side bugs
 
-  [d3c57ec6] 01:36 - 02:17 (40m, 7 msgs)
-    - Commit & merge request workflow
-    - Indicative branch naming
-    - Postman/curl request examples folder
-    - Unauthorized endpoint access fix
+  Pre-existing failures (4):
+    sensor_analytics rounding precision (2)
+    client_manager health check (2)
 
-  [d0bc2397] 02:22 - 02:43 (21m, 5 msgs)
-    - Branch comparison: docker-compose-changes vs origin/master
-    - Raspberry Pi Docker configuration review
+  9. DOCUMENTATION (78 markdown files)
+  ─────────────────────────────────────
+  docs/architecture/ ... Microservices, multi-location, Docker vs K8s,
+                         dual-sensor redundancy, database design, BI,
+                         EC/TDS sensor strategy, centralized architecture
+  docs/devops/ ......... Deployment guide, Pi setup, CI/CD pipeline,
+                         improvements roadmap, branch protection
+  docs/guides/ ......... Hot culture local markets, Notion import
+  backend/docs/ ........ Alert escalation, growth stages, preventive alerts,
+                         variety configs, SaaS platform, ETL guide,
+                         notification testing (Portuguese)
 
-  [254c6c1b] 15:37 - 16:11 (34m, 3 msgs)
-    - Previous report enhancement with conversation_explorer
-    - Merge ai-improvements with origin/master
-    - New session prompt generation
+================================================================================
+30-DAY SESSION TIMELINE
+================================================================================
 
-  [6d44c0ec] 16:03 (6s, 2 msgs)
-    - PlantUML Java dependency issue in VS Code
+  WEEK 1 — Feb 5-8 (Foundation)
+  ──────────────────────────────
+  Branches: master, feature/notifications
 
-  [9430c043] 16:39 - 23:34 (6h 54m, 38 msgs) *** MOST MESSAGES ***
-    - python-is-python3 fix on Ubuntu
-    - Swagger CORS fix (removed hardcoded localhost)
-    - ntfy notification fix (load_dotenv order)
-    - SonarQube GitHub App configuration
-    - ngrok installation on Raspberry Pi (ARM64)
-    - GitHub Actions: deprecated actions fix (v3->v4)
-    - pytest path fix (test_*.py -> tests/)
-    - 6 test collection errors fixed (imports, SubscriptionTier, mkdir)
-    - SonarQube admin password recovery
-    - Deep analysis prompt creation
-    - Redis removal discussion (agreed: remove)
-    - ntfy notification message improvements:
-      * All Portuguese language
-      * Human-readable values (no z-scores)
-      * Proper units (°C, %, mS/cm)
-      * light_level sensor added to SENSOR_META
+  - Arduino sensor field mapping to backend (all 6 fields)
+  - First real notification test from live Arduino data
+  - Snapshot endpoint (sensor dashboard view)
+  - Preventive alert system: threshold proximity warnings
+  - Anti-spam notification escalation logic
+  - Crop config files: rosso_premium & curly lettuce with growth stages
+  - Database model for relational sensor storage
+  - Business-tier notification channels concept
+  - GitHub Actions pipeline setup for deploy to Raspberry Pi
+  - DevOps planning: service recovery, local data storage
+  - Business intelligence dashboard creation
+  - Dual sensor redundancy system design
+  - Hot-culture crop recommendations by local weather (Algarve)
+  - Social impact vision: hydroponics for remote communities
+  - NFT food-grade PVC pipe scaling plans
+  - Credential hiding & API key authentication
 
-  [19d2f0de] 17:32 - 17:59 (26m, 5 msgs)
-    - Component diagram (high-level/"Granularidade Grossa")
-    - Deployment diagram with Docker nodes
-    - Grafana dashboards: business, production, development
+  WEEK 2 — Feb 9 (Intensive — 6 sessions)
+  ─────────────────────────────────────────
+  Branches: feature/notifications, feature/dashboard, master
 
-  [c7e731ef] 18:29 - 23:19 (4h 49m, 10 msgs)
-    - Documentation audit & archival to archived/docs/
-    - ELK Stack evaluation (rejected: 4GB RAM too heavy)
-    - Security tools review: CodeQL, Wiz, GitHub Vulnerabilities
-    - Deep search plan with prioritization
-    - Crop registration issue (empty available_crops)
-    - README for product owner
-    - User guide planning for dashboard
+  - SonarQube implementation decision (local on Pi, cold storage 180 days)
+  - Code review: feature/dashboard -> dev (scalability, SOLID principles)
+  - Raspberry Pi Wi-Fi configuration
+  - Notion integration for task management
+  - GitHub Actions: deprecated artifact v3 fix
+  - Kubernetes vs Docker Compose evaluation
+  - Pipeline monitoring dashboard requirement
+  - User stories and task generation
+  - P0 blocking: Code Quality & Test Coverage GitHub issue
 
-  [f6534f91] 23:38 (1 msg)
-    - Summary & propositions request
+  WEEK 3 — Feb 10 (Peak day — 14 sessions, 120+ messages)
+  ─────────────────────────────────────────────────────────
+  Branches: fix/pipeline/notificatidashboard, master, devops/fixes
 
-  DAY 5 — Feb 12 (Wednesday) — Current
-  --------------------------------------
-  Sessions: 1 | Messages: 3
+  - Git commit workflow & Notion integration setup
+  - Jira-to-GitHub migration script
+  - Docker Compose troubleshooting (Node-RED image)
+  - Raspberry Pi fresh Ubuntu Server install (192.168.1.100 static IP)
+  - SSH key setup for GitHub, Pi access
+  - Arduino LED status indicator (blink on error, solid on OK)
+  - Deploy pipeline: different hardware = different deploys
+  - CI/CD documentation & improvement strategy
+  - seed_site_visits.py script for PostgreSQL testing
+  - Codebase & documentation analysis
+  - Future improvements plan: API gateway, Kubernetes
+  - Tutorial: copyable commands, vim instructions, netplan
+  - InfluxDB write permission fix (403 forbidden)
+  - Backend config guide for manual Pi setup
+  - Git clone on Pi, .env configuration, API service start
+  - Swagger on Raspberry Pi
+  - Professional crop data collection architecture
 
-  [ef5a57b0] 16:09 - ongoing
-    - This session: reading history & generating this report
+  WEEK 4 — Feb 11 (DevOps & documentation — 12 sessions)
+  ───────────────────────────────────────────────────────
+  Branches: site-visits, docker-compose-changes, devops/fixes,
+            ai-improvements, fix/swagger-remote
+
+  - python-is-python3 fix on Ubuntu
+  - Swagger CORS fix (removed hardcoded localhost)
+  - ntfy notification fix (load_dotenv order bug)
+  - SonarQube GitHub App configuration
+  - ngrok on Raspberry Pi (ARM64) for SonarQube
+  - GitHub Actions: deprecated actions fix (v3->v4, v4->v5)
+  - pytest path fix (test_*.py -> tests/)
+  - 6 test collection errors fixed (imports, SubscriptionTier, mkdir)
+  - SonarQube admin password recovery
+  - Redis removal decision (agreed: InfluxDB + PostgreSQL sufficient)
+  - ntfy messages: all Portuguese, human-readable, proper units
+  - light_level sensor added to SENSOR_META
+  - Component & deployment diagrams (PlantUML)
+  - Grafana dashboards: business, production, development (15 total)
+  - Documentation audit & archival to archived/docs/
+  - ELK Stack evaluation (rejected: 4GB RAM too heavy for Pi)
+  - Security tools review: CodeQL, Wiz, GitHub Vulnerabilities
+  - Branch comparison: docker-compose-changes vs origin/master
+  - Site visits module: tests, HTML UI, CSV export
+  - PR creation with session summaries
+
+  WEEK 5 — Feb 12-13 (AI improvements & multi-sensor)
+  ─────────────────────────────────────────────────────
+  Branches: ai-improvements-2, HEAD
+
+  - Phase 2 AI improvements: Redis removal, test expansion, OpenAPI update
+  - Business digest with tone support + private ntfy topic
+  - Multi-sensor validation: core pipeline works for N Arduinos (no changes)
+  - 30 multi-sensor integration tests (25 pass + 5 xfail)
+  - ESP32 WROOM sensor debugging:
+    * DHT22 VCC/DATA wires swapped
+    * GPIO25 DAC incompatible with DHT -> moved to GPIO33
+    * Adafruit DHT library timing -> switched to DHTesp
+    * DS18B20 x2 burned (bare wires shorted on breadboard)
+    * LED burned (5V without resistor)
+    * ESP32 "dead" scare -> just needed wires removed
+    * EN pin pulled low by breadboard -> 3.3V jumper workaround
+    * Baud rate mismatch 115200 -> 9600
+  - TDS sensor testing: electrolysis problem -> pulsed measurement solution
+  - Professional greenhouse station design (ESP32 breakout board)
+  - Architecture decision: centralized home server, not edge computing
+  - Budget review: ~500 EUR spent on Phase 1 hardware
+  - Session report tooling (session_report.py)
 
 ================================================================================
 KEY THEMES & WORK STREAMS
 ================================================================================
 
   1. SENSOR PIPELINE & DATA ARCHITECTURE
-     - Arduino UNO R4 WiFi -> InfluxDB -> Backend processing
+     - Arduino UNO R4 WiFi -> POST /api/data -> InfluxDB + rule evaluation
      - All sensor fields: temperature, humidity, pH, EC, water_level, light_level
-     - Three-layer data: InfluxDB (hot) + PostgreSQL (warm) + Redis (cache)
-     - Decision: REMOVE Redis (agreed, not yet implemented)
-     - Crop lifecycle: germination -> seedling -> transplant -> vegetative ->
-       flowering* -> fruiting* -> maturity -> harvest_ready
-     - 6 varieties configured with growth stage thresholds
+     - Two-layer data: InfluxDB (hot/real-time) + PostgreSQL (warm/lifecycle)
+     - Redis REMOVED (Phase 2) — InfluxDB on localhost fast enough
+     - SensorAnalytics.buffers keyed by sensor_id (fully isolated)
+     - RuleEngine.evaluate() accepts sensor_id, queues commands per-device
+     - Multi-sensor: second Arduino just needs "sensor_id": "arduino_2"
 
   2. NOTIFICATION SYSTEM
-     - Channels: console, ntfy, whatsapp (future), sms (future), email (future)
-     - ntfy fix: load_dotenv() ordering bug resolved
-     - Anti-spam: escalation logic (warn -> critical if no action)
-     - Messages: all Portuguese, human-readable, with units and gauge bars
-     - Business-tier private notifications (digest: aggressive/medium/optimist)
+     - 4-level escalation: preventive -> warning -> critical -> urgent
+     - Channels: console + ntfy (active), WhatsApp/SMS/Email (configured)
+     - Anti-spam: cooldown per rule_id (not per sensor_id)
+     - Messages: all Portuguese, human-readable, proper units + gauge bars
+     - Business digest: separate ntfy topic, 3 tones (aggressive/medium/optimist)
+     - Subscription tier routing: different channels per tier
 
   3. RASPBERRY PI INFRASTRUCTURE
      - Ubuntu Server on Raspberry Pi (192.168.1.100 static IP)
-     - Docker services: InfluxDB, Grafana, Node-RED, PostgreSQL
-     - SSH key setup for GitHub
-     - API server (port 3001) with Swagger
-     - Systemd service for API auto-start
+     - Docker: InfluxDB 2.7, PostgreSQL 15, Grafana 10.2, Node-RED 3.1
+     - API server (port 3001) managed by systemd (agritech-api.service)
+     - Backup service (daily, agritech-backup.timer)
+     - Monitor service (health check, auto-restart)
+     - SSH key for GitHub Actions deployment
 
   4. CI/CD & DEVOPS
-     - GitHub Actions: unit tests, deprecated actions fixed (v3->v4, v4->v5)
-     - pytest path corrected, import errors resolved
+     - GitHub Actions: pr-checks (8 stages), deploy (Pi + Arduino OTA)
+     - Fixed: deprecated actions (v3->v4->v5), pytest path, 6 import errors
      - SonarQube: partially configured (needs token, project key, ngrok)
-     - Deploy pipeline planned for multi-hardware (Pi + Arduino)
-     - Branch strategy: master -> dev -> feature branches
+     - Branch strategy: master -> feature branches -> PR review
+     - Security: safety + bandit in CI pipeline
 
-  5. DOCUMENTATION & ORGANIZATION
-     - Stale docs archived to archived/docs/
-     - Comprehensive project report v3
-     - Component & deployment diagrams (PlantUML)
-     - Grafana dashboards (15 total: business, production, development)
-     - Postman/curl request examples
-     - Raspberry Pi setup tutorial
-     - Product owner README planned
+  5. CROP LIFECYCLE MANAGEMENT
+     - 8 growth stages with variety-specific thresholds
+     - 6 varieties configured with DRY base + override system
+     - Per-batch tracking: conditions log, rule links, harvest records
+     - VPD calculation with variety-specific optimal ranges
+     - DLI tracking with photoperiod projection
+     - Yield prediction, health scoring, optimization recommendations
 
   6. BUSINESS INTELLIGENCE & VISION
-     - Crop recommendation by local weather (Porto/Algarve)
-     - Dual sensor redundancy for production reliability
-     - Hot-culture prioritization for market value
-     - Social impact: hydroponics for remote communities
-     - NFT system scaling with food-grade PVC
-     - Sustainability: water recycling, solar panel heat reuse
-     - Notion integration for project management
+     - SaaS model: 4 tiers (bronze 29-49 EUR, silver 79-99, gold 149-199,
+       platinum 299-499)
+     - Revenue tracking, client health metrics, site visit history
+     - ETL pipeline: hourly/daily aggregation InfluxDB -> PostgreSQL
+     - Centralized architecture: home server, private GitLab (planned)
+     - GDPR compliant: all data in Portugal, self-hosted
+     - Target: 3 paying clients Month 2, profitable by Month 6
 
-  7. TOOLING & INTEGRATIONS
-     - Notion API integration (task management)
-     - conversation_explorer.py for session history
-     - Jira-to-GitHub migration script
-     - seed_varieties.py, seed_site_visits.py
-     - migrate_sqlite_to_postgres.py
+  7. ESP32 & HARDWARE DEVELOPMENT
+     - ESP32 WROOM: DHT22 working, DS18B20 burned, TDS/LDR pending
+     - TDS sensor: electrolysis problem solved with pulsed measurements
+       (MOSFET on GPIO25, 15-min intervals, 10s read window)
+     - Professional station designed: ESP32 breakout, 5x DS18B20,
+       TDS pulsed, 2x light sensors, status LED
+     - Hardware ordered: 5x DS18B20, 8x ESP32, 10x LDR, pH sensor,
+       calibration solutions, 4G LTE router, crimping tools, relay module
+     - Enough hardware for 8 complete monitoring stations
 
-================================================================================
-OPEN ITEMS & NEXT ACTIONS
-================================================================================
-
-  PRIORITY 1 — Infrastructure
-  [x] Fix ntfy notifications (load_dotenv order)
-  [x] Fix Swagger CORS
-  [x] Fix GitHub Actions (deprecated actions, pytest path, imports)
-  [ ] Remove Redis from architecture (agreed, not implemented)
-  [ ] Complete SonarQube setup (admin password, project key, token, ngrok)
-
-  PRIORITY 2 — Sensor Testing & Data Pipeline
-  [ ] Test remaining sensors — only DHT22 (temp/humidity), water level & LED
-      have been tested. Still need to test:
-      - pH sensor
-      - EC (electrical conductivity) sensor
-      - Light level sensor
-  [ ] Wire snapshot notifications to filter by sensor_id/zone
-  [ ] Document simulated-to-real sensor transition plan
-  [ ] PostgreSQL integration on Raspberry Pi (full lifecycle storage)
-
-  PRIORITY 3 — Testing & Quality
-  [ ] Add tests for crop_intelligence.py, data_export.py, market_data_service.py
-  [ ] Integration tests with real sensor data
-  [ ] SonarQube code analysis in CI pipeline
-
-  PRIORITY 4 — Documentation
-  [ ] Update openapi.json with 22 new AI analytics endpoints
-  [ ] Product owner README
-  [ ] User guide for dashboard functionality
-
-  PRIORITY 5 — Business Features
-  [ ] Hot-culture crop recommendations by local weather
-  [ ] Business intelligence dashboard refinement
-  [ ] Private ntfy channel for business digest reports
-  [ ] Dual sensor redundancy implementation
+  8. DOCUMENTATION & ORGANIZATION
+     - 78 markdown files across docs/, backend/docs/, archived/
+     - Stale docs archived to archived/docs/
+     - Architecture diagrams: PlantUML (component + deployment)
+     - Grafana dashboards (15): production, business, development
+     - Postman/curl request examples
+     - Raspberry Pi setup tutorial (step-by-step)
+     - OpenAPI 3.0 spec: 65 endpoints documented
 
 ================================================================================
-PRODUCTIVITY METRICS
+MULTI-SENSOR STATUS (5 documented bugs)
 ================================================================================
 
-  Sessions per day:    Feb 8: 2 | Feb 9: 6 | Feb 10: 14 | Feb 11: 12 | Feb 12: 1
-  Peak day:            Feb 10 (Monday) — 14 sessions, 120+ messages
-  Longest session:     df1335a8 (Feb 10) — 9h 36m, 28 messages
-  Most messages:       9430c043 (Feb 11) — 38 messages, 6h 54m
-  Busiest hours:       16:00-00:00 (late afternoon to midnight)
+  Core pipeline: WORKS for multiple sensors (no code changes needed)
+  Test file: backend/api/tests/test_multi_sensor_integration.py
+  Results: 25 passing + 5 xfail
 
-  Work pattern: Intensive evening/night sessions with rapid iteration.
-  Communication style: Fast, informal, bilingual (EN/PT), action-oriented.
+  Bug 1: query_latest() defaults to "arduino_1"
+         Should require explicit sensor_id parameter
+  Bug 2: /api/analytics/vpd doesn't propagate sensor_id internally
+  Bug 3: /api/analytics/anomalies same bug as #2
+  Bug 4: /api/data/latest has no sensor_id query parameter
+  Bug 5: crops table has no sensor_id column (uses zone as loose proxy)
 
 ================================================================================
-ESP32 SENSOR STATION STATUS (as of 2026-02-12)
+ESP32 SENSOR STATION STATUS
 ================================================================================
 
   Board: ESP32 WROOM (WiFi connected)
   Backend target: 192.168.1.100:3001 (Raspberry Pi)
 
   WORKING SENSORS
-  ---------------
-  GPIO33  DHT22 (air temp/humidity)     18°C / 68% humidity
+  ───────────────
+  GPIO33  DHT22 (air temp/humidity)     18 C / 68% humidity
   GPIO26  Water level sensor             digital 0/1
-  GPIO25  LED with 330Ω resistor         status indicator
+  GPIO25  LED with 330 ohm resistor      status indicator
 
   BROKEN / DEAD
-  -------------
+  ─────────────
   GPIO27  DS18B20 x2 (water temp)        burned — bare wires shorted
 
   NOT YET WIRED
-  -------------
+  ─────────────
   GPIO34  TDS sensor (EC)                ready, next to wire
   GPIO35  LDR (light level)              incoming (10x ordered)
   -       pH sensor                      not yet purchased
 
-  STILL SIMULATED: pH, EC, light level (random drift values in code)
+  STILL SIMULATED: pH, EC, light level (random drift in firmware)
 
   HARDWARE ISSUES RESOLVED
-  ------------------------
-  - DHT22 VCC/DATA wires were swapped
+  ────────────────────────
+  - DHT22 VCC/DATA wires swapped
   - GPIO25 (DAC) incompatible with DHT -> moved to GPIO33
-  - Adafruit DHT library timing issues -> switched to DHTesp
+  - Adafruit DHT library timing -> switched to DHTesp
   - DS18B20 x2 burned (bare wires shorted on breadboard)
   - LED burned (connected to 5V without resistor)
   - ESP32 "dead" scare -> just needed all wires removed
@@ -378,42 +466,191 @@ ESP32 SENSOR STATION STATUS (as of 2026-02-12)
   - Baud rate mismatch 115200 -> 9600
 
   HARDWARE SAFETY RULES (LEARNED THE HARD WAY)
-  ---------------------------------------------
+  ─────────────────────────────────────────────
   1. Always wire with USB unplugged
   2. Plastic connectors only — never bare wires on breadboard
-  3. 220-330Ω resistor with every LED
-  4. 4.7kΩ pull-up resistor with every DS18B20 — wire BEFORE power
+  3. 220-330 ohm resistor with every LED
+  4. 4.7k ohm pull-up resistor with every DS18B20 — wire BEFORE power
   5. One new component at a time — test each before adding next
 
 ================================================================================
 BUDGET TRACKING — Phase 1
 ================================================================================
 
-  Total spent:        ~500€+ (just above with latest order)
+  Total spent:        ~500 EUR (just above with latest orders)
   Unplanned costs:    Nursery setup + grow light (not in original plan)
   Hardware losses:    2x DS18B20 burned, 1x LED burned
 
-  LATEST ORDER (pushed past 500€)
-  --------------------------------
-  - 5x DS18B20 water temperature sensors (replacements + spares)
-  - 10x photo/light sensors (LDR)
-  - 5x micro USB cables
-  - 3x breakout boards
+  LATEST ORDERS
+  ─────────────
+  - 5x DS18B20 waterproof temperature sensors (1m cable, stainless)
+  - 3x ESP32 breakout boards (38-pin, mounting holes)
+  - 5x micro USB cables (0.3m, short)
+  - 10x LDR light sensor modules
+  - Previously: 4G LTE router, crimping tools, 1000+ Dupont connectors,
+    8-channel relay module, NB-IoT HAT, SD card readers,
+    pH + EC calibration solutions
 
   STILL NEEDED
-  -------------
-  [ ] pH sensor (~15-30€) — can defer, estimate from EC + water temp
-  [ ] Screw terminal board — or use breakout boards from order
-
-  SENSOR TEST PLAN (next actions)
-  --------------------------------
-  [ ] Wire TDS sensor on GPIO34 — replace simulated EC
-  [ ] Wire LDR on GPIO35 — replace simulated light level (parts incoming)
-  [ ] Wire new DS18B20 on GPIO27 — replace burned water temp sensors
-      (use waterproof connector + 4.7kΩ pull-up this time)
-  [ ] Fix EN pin issue properly — eliminate 3.3V jumper workaround
-  [ ] Test all real sensors end-to-end with backend API
+  ────────────
+  [ ] pH sensor (~15-30 EUR) — can defer, estimate from EC + water temp
+  [ ] IP65 enclosure for professional station (~15 EUR)
+  [ ] MOSFET IRF520 for TDS power control (~1 EUR)
+  [ ] Cable glands, heat shrink, mounting hardware (~20 EUR)
 
 ================================================================================
-  End of Report
+WHAT'S DONE vs WHAT'S PENDING
+================================================================================
+
+  DONE (working in production or tested)
+  ──────────────────────────────────────
+  [x] Sensor ingestion pipeline (single + multi-device)
+  [x] Rule engine with JSON config (runtime-editable)
+  [x] 4-level alert escalation (preventive to urgent)
+  [x] Multi-channel notifications (ntfy active, others configured)
+  [x] Crop lifecycle management (8 stages, 6 varieties)
+  [x] Business module (SaaS tiers, dashboard, digest)
+  [x] Data harvester (weather, electricity, solar, market, tourism)
+  [x] PostgreSQL migration (switchable from SQLite via env var)
+  [x] CI/CD pipeline (test, build, deploy, security scan)
+  [x] Raspberry Pi deployment with systemd services
+  [x] Grafana dashboards (15 across production/business/devops)
+  [x] OpenAPI 3.0 spec (65 endpoints documented)
+  [x] Redis removed from architecture
+  [x] Multi-sensor integration tests (25 pass + 5 xfail)
+  [x] Arduino UNO R4 WiFi firmware (production)
+  [x] Dual-sensor redundancy firmware (drift detection)
+  [x] Site visits module with HTML UI and CSV export
+  [x] ntfy notifications in Portuguese with human-readable formatting
+  [x] Documentation: 78 markdown files, architecture diagrams
+
+  PENDING (needs work)
+  ────────────────────
+  [ ] Fix 5 multi-sensor query-side bugs (xfail tests document them)
+  [ ] Fix 4 pre-existing test failures (rounding, health check)
+  [ ] Wire TDS sensor on ESP32 (GPIO34, MOSFET pulsed)
+  [ ] Wire LDR light sensors on ESP32 (GPIO35, parts incoming)
+  [ ] Wire new DS18B20 on ESP32 (GPIO27, with proper pull-up)
+  [ ] Fix ESP32 EN pin issue (eliminate 3.3V jumper workaround)
+  [ ] Build first professional greenhouse station (designed, not built)
+  [ ] Complete SonarQube setup (admin password, token, ngrok)
+  [ ] Merge open branches (ai-improvements-2, fix/swagger-remote,
+      docker-compose-changes)
+  [ ] Deploy second Arduino with sensor_id "arduino_2"
+
+  PLANNED (future phases)
+  ───────────────────────
+  [ ] Professional Atlas Scientific EZO-EC sensors (Phase 3, Gold tier)
+  [ ] 8-channel relay automation (pumps, dosing, light scheduling)
+  [ ] Private GitLab CE on home server (self-hosted)
+  [ ] Domain setup (api.techfoods.com, dashboard.techfoods.com)
+  [ ] WireGuard VPN for team access
+  [ ] Microservices architecture (documented, not implemented)
+  [ ] Multi-location support (architecture designed)
+  [ ] Kubernetes migration (Docker Compose sufficient for now)
+  [ ] ELK Stack monitoring (rejected for Pi — too heavy at 4GB)
+
+================================================================================
+IMMEDIATE NEXT ACTIONS (priority order)
+================================================================================
+
+  PRIORITY 1 — Hardware (unblock sensor testing)
+  ──────────────────────────────────────────────
+  [ ] Wire TDS sensor on GPIO34 with MOSFET pulsed power (GPIO25)
+  [ ] Wire LDR on GPIO35 when parts arrive
+  [ ] Wire new DS18B20 on GPIO27 with 4.7k pull-up + waterproof connector
+  [ ] Fix EN pin properly — eliminate 3.3V jumper
+  [ ] Test all real sensors end-to-end with backend API
+  [ ] Achieve success metric: 7 days continuous stable readings
+
+  PRIORITY 2 — Multi-sensor bugs (code fixes)
+  ────────────────────────────────────────────
+  [ ] query_latest() — require explicit sensor_id, no default
+  [ ] /api/analytics/vpd — propagate sensor_id internally
+  [ ] /api/analytics/anomalies — same fix as VPD
+  [ ] /api/data/latest — add sensor_id query parameter
+  [ ] crops table — add sensor_id column or explicit zone mapping
+
+  PRIORITY 3 — Branch hygiene & merge
+  ────────────────────────────────────
+  [ ] Merge ai-improvements-2 -> master
+  [ ] Merge fix/swagger-remote -> master
+  [ ] Merge docker-compose-changes -> master
+  [ ] Clean up stale branches
+
+  PRIORITY 4 — SonarQube & quality
+  ─────────────────────────────────
+  [ ] Recover SonarQube admin password on Pi
+  [ ] Create project with key technological-foods
+  [ ] Generate token -> SONAR_TOKEN GitHub secret
+  [ ] Use ngrok static domain for stable URL
+  [ ] Fix 4 pre-existing test failures
+
+  PRIORITY 5 — First clients
+  ───────────────────────────
+  [ ] Build 1 complete professional station prototype
+  [ ] Test for 7 days at own location
+  [ ] Find 2-3 beta testers (local farmers, hydroponic hobbyists)
+  [ ] Launch Bronze tier (29-49 EUR/month)
+  [ ] Target: 3 paying clients, 150 EUR/month revenue
+
+================================================================================
+BUSINESS PLAN — Revenue Progression
+================================================================================
+
+  Month 1:     0 EUR    (testing, no clients)
+  Month 2:     150 EUR  (3 Bronze clients @ 49 EUR)
+  Month 3:     250 EUR  (5 Bronze clients)
+  Month 4:     650 EUR  (3 Bronze + 7 Silver @ 79-99 EUR)
+  Month 6:     1,200 EUR (5 Bronze + 10 Silver)
+  Month 9:     2,500 EUR (3 Bronze + 8 Silver + 8 Gold @ 149-199 EUR)
+  Month 12:    3,500 EUR (5 Bronze + 10 Silver + 12 Gold)
+  Year 2:      10,000+ EUR (50+ clients, Platinum tier)
+
+  Hardware cost per station:
+    Bronze:   ~100 EUR (ESP32 + cheap sensors, pulsed TDS)
+    Silver:   ~180 EUR (+ pH, DHT22 backup, water level)
+    Gold:     ~400 EUR (Atlas Scientific EZO-EC, 8ch relay, automation)
+
+  ROI: ~2 month payback per station across all tiers
+
+================================================================================
+PRODUCTIVITY METRICS
+================================================================================
+
+  68 sessions in 30 days (~2.3 sessions/day average)
+  Peak: Feb 10 — 14 sessions, 120+ messages (heaviest day)
+  Longest session: df1335a8 (Feb 10) — 9h 36m, 28 messages
+  Most messages: 9430c043 (Feb 11) — 38 messages, 6h 54m
+  Busiest hours: 16:00-02:00 (late afternoon to deep night)
+  Work pattern: Intensive evening/night sessions with rapid iteration
+  Communication style: Fast, informal, bilingual (EN/PT), action-oriented
+
+================================================================================
+ARCHITECTURAL DECISIONS LOG
+================================================================================
+
+  DECIDED:
+  [x] Centralized home server (not edge computing with Pi at greenhouse)
+  [x] InfluxDB + PostgreSQL two-layer data (Redis removed)
+  [x] Python http.server (not Flask/FastAPI — minimal deps for Pi)
+  [x] JSON rule engine (runtime-configurable, no firmware redeploy)
+  [x] Pulsed TDS for Phase 1 (MOSFET power control, 15-min intervals)
+  [x] Self-hosted everything (privacy, GDPR, IP protection)
+  [x] Sequential tier pricing (start Bronze, not jump to Platinum)
+  [x] GitHub Actions CI/CD (not Jenkins/GitLab CI)
+  [x] ntfy for notifications (self-hostable, free, no vendor lock-in)
+  [x] 4G LTE for greenhouse connectivity (cellular, rural-ready)
+
+  REJECTED:
+  [-] Redis caching layer (InfluxDB on localhost fast enough)
+  [-] ELK Stack monitoring (4GB RAM too heavy for Raspberry Pi)
+  [-] Edge computing (too complex for Phase 1, harder to maintain)
+  [-] Kubernetes (Docker Compose sufficient for current scale)
+  [-] Cloud hosting (privacy concerns, cost, vendor lock-in)
+  [-] Continuous TDS measurement (electrolysis destroys cheap sensor)
+
+================================================================================
+  End of Report — Generated 2026-02-13
+  Next report: run tools/session_report.py --days 30 -o docs/session_report.md
 ================================================================================
